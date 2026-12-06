@@ -4,7 +4,7 @@ import { IconHeart, IconHeartFilled, IconMinus, IconPlus, IconShoppingCartPlus, 
 import { PRODUCTS, VARIANTS } from './data';
 import { useAdd, useShop } from './store';
 
-const TONES = ['forest', 'yellow', 'cyan'];
+const TONES = ['accent', 'lime', 'teal'];
 
 export default function ProductModal({ t, lang, icons }) {
   const { preview, setPreview, favs, toggleFav } = useShop();
@@ -25,18 +25,18 @@ export default function ProductModal({ t, lang, icons }) {
   const Icon = p ? icons[p[1]] : null;
   const fav = favs.includes(preview);
   return (
-    <Modal opened={preview !== null} onClose={() => setPreview(null)} size="lg" radius="xl" centered
+    <Modal opened={preview !== null} onClose={() => setPreview(null)} size="lg" radius="lg" centered
       title={<Text ff="heading" fw={700} fz={18}>{t.details}</Text>}>
       {p && (
         <Stack gap="lg">
           <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="lg">
             <Box className="ph mph" data-tone={preview % 3}>
-              <ThemeIcon size={120} radius="xl" variant="light" color={TONES[preview % 3]}><Icon size={64} stroke={1.5} /></ThemeIcon>
+              <ThemeIcon size={120} radius="md" variant="light" color={TONES[preview % 3]}><Icon size={64} stroke={1.5} /></ThemeIcon>
             </Box>
             <Stack gap="sm">
               <Group justify="space-between" wrap="nowrap" align="flex-start">
                 <Title order={3} fz={26}>{p[L]}</Title>
-                <ActionIcon variant="light" color={fav ? 'red' : 'gray'} radius="xl" size="lg" aria-label={t.fav} onClick={() => toggleFav(preview)}>
+                <ActionIcon variant="light" color={fav ? 'red' : 'gray'} radius="md" size="lg" aria-label={t.fav} onClick={() => toggleFav(preview)}>
                   {fav ? <IconHeartFilled size={20} /> : <IconHeart size={20} />}
                 </ActionIcon>
               </Group>
@@ -45,16 +45,16 @@ export default function ProductModal({ t, lang, icons }) {
               {VARIANTS[p[1]] && (
                 <div>
                   <Text size="sm" fw={600} mb={4}>{t.size}</Text>
-                  <SegmentedControl radius="xl" value={variant} onChange={setVariant} data={VARIANTS[p[1]]} />
+                  <SegmentedControl radius="md" value={variant} onChange={setVariant} data={VARIANTS[p[1]]} />
                 </div>
               )}
               <Group gap="sm" mt="xs" wrap="nowrap">
                 <Group gap={6} wrap="nowrap" aria-label={t.qty}>
-                  <ActionIcon variant="default" radius="xl" aria-label="-" onClick={() => setQty((q) => Math.max(1, q - 1))}><IconMinus size={16} /></ActionIcon>
+                  <ActionIcon variant="default" radius="md" aria-label="-" onClick={() => setQty((q) => Math.max(1, q - 1))}><IconMinus size={16} /></ActionIcon>
                   <Text fw={700} w={24} ta="center">{qty}</Text>
-                  <ActionIcon variant="default" radius="xl" aria-label="+" onClick={() => setQty((q) => Math.min(99, q + 1))}><IconPlus size={16} /></ActionIcon>
+                  <ActionIcon variant="default" radius="md" aria-label="+" onClick={() => setQty((q) => Math.min(99, q + 1))}><IconPlus size={16} /></ActionIcon>
                 </Group>
-                <Button flex={1} radius="xl" leftSection={<IconShoppingCartPlus size={18} />} onClick={() => add(preview, variant, qty)}>
+                <Button flex={1} radius="md" leftSection={<IconShoppingCartPlus size={18} />} onClick={() => add(preview, variant, qty)}>
                   {t.add} · {p[4] * qty} zł
                 </Button>
               </Group>

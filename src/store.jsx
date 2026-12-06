@@ -45,6 +45,6 @@ export function useAdd(t, lang) {
   const { dispatch } = useShop();
   return (id, variant = '', qty = 1) => {
     dispatch({ type: 'add', key: `${id}-${variant}`, id, variant, qty });
-    notifications.show({ title: t.added, message: PRODUCTS[id][lang === 'pl' ? 2 : 3], color: 'forest', icon: <IconCheck size={16} />, autoClose: 2200 });
+    notifications.show({ title: t.added, message: PRODUCTS[id][lang === 'pl' ? 2 : 3], color: 'accent', icon: <IconCheck size={16} />, autoClose: 2200 });
   };
 }
